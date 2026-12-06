@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuar</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f6f8;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      max-width: 400px;
+      width: 100%;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 28px;
+      background-color: #25D366;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 10px;
+      width: 85%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Continúa tu solicitud</h2>
+    <p>Presiona el botón de abajo para abrir el formulario seguro en tu navegador.</p>
+    <a id="cta-btn" href="https://track.leadsmatcher.com/click?pid=2791&offer_id=1062&sub1=Liam David" class="btn">Continuar ahora</a>
+  </div>
+
+  <script>
+    const targetUrl = "https://track.leadsmatcher.com/click?pid=2791&offer_id=1062&sub1=Liam David";
+    const ua = navigator.userAgent || "";
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isWhatsApp = /WhatsApp/i.test(ua);
+
+    const btn = document.getElementById("cta-btn");
+
+    if (isWhatsApp && isAndroid) {
+      // Fuerza apertura en Chrome en Android
+      const cleanUrl = targetUrl.replace(/^https?:\/\//, "");
+      btn.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+    } else if (isWhatsApp && isIOS) {
+      // En iOS, x-safari-https fuerza la apertura en Safari en versiones recientes
+      btn.href = targetUrl.replace(/^https:\/\//, "x-safari-https://");
+    }
+  </script>
+</body>
+</html>
